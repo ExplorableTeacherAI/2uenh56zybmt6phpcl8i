@@ -2,7 +2,8 @@ import { type ReactElement } from "react";
 import { Block } from "@/components/templates";
 import { StackLayout } from "@/components/layouts";
 import { EditableH2, EditableParagraph, InlineFormula } from "@/components/atoms";
-import { VisualOptionCards } from "@/components/organisms";
+import { PhraseBuilderVisual } from "./visuals/PhraseBuilderVisual";
+import { PracticeQuestion } from "./shared/PracticeQuestion";
 
 export const buildingAnExpressionBlocks: ReactElement[] = [
     <StackLayout key="layout-building-expression-heading" maxWidth="xl">
@@ -28,39 +29,54 @@ export const buildingAnExpressionBlocks: ReactElement[] = [
             <EditableParagraph id="para-building-expression-word-clues" blockId="building-expression-word-clues">
                 A few words do most of the work. "Times as many" means multiply, so double a pack
                 is <InlineFormula latex="2n" />; "fewer" means subtract, so three cards lost is{" "}
-                <InlineFormula latex="n - 3" />. Now build some of your own.
+                <InlineFormula latex="n - 3" />. Now build three of your own below, one piece at a time.
             </EditableParagraph>
         </Block>
     </StackLayout>,
 
     <StackLayout key="layout-building-expression-visual" maxWidth="xl">
-        <Block id="building-expression-visual" padding="sm">
-            <VisualOptionCards
-                blockId="building-expression-visual"
-                intro="Pick how your students will practise turning a sentence into an expression."
-                cards={[
-                    {
-                        id: "phrase-builder",
-                        title: "A sentence turned into an expression one piece at a time",
-                        looks: "A short phrase at the top, with tiles for the letter, the numbers and the operations below it.",
-                        manipulate: "Students tap tiles in order to build the expression and get a hint if a piece is out of place",
-                        reveals: "Every phrase breaks into name the unknown, choose the operation, write it down",
-                        recommended: true,
-                    },
-                    {
-                        id: "matching-pairs",
-                        title: "Word phrases matched to the expressions that mean the same thing",
-                        looks: "A column of phrases such as four fewer than a pack, beside a shuffled column of expressions.",
-                        manipulate: "Students join each phrase to its expression and see straight away if it matches",
-                        reveals: "Small wording changes swap the operation, so the words have to be read carefully",
-                    },
-                    {
-                        id: "story-machine",
-                        title: "A pack that changes as the student writes an expression for it",
-                        looks: "A card pack with a box where the student types an expression, and a total shown alongside.",
-                        manipulate: "Students type an expression and see the value it gives for different pack sizes",
-                        reveals: "Their own expression works for every pack size, not just the one on screen",
-                    },
+        <Block id="building-expression-visual" padding="sm" hasVisualization>
+            <PhraseBuilderVisual />
+        </Block>
+    </StackLayout>,
+
+    <StackLayout key="layout-building-expression-practice-subtract" maxWidth="xl">
+        <Block id="building-expression-practice-subtract" padding="sm">
+            <PracticeQuestion
+                prompt={
+                    <>
+                        A pack holds <InlineFormula latex="n" /> cards and you give 6 of them away.
+                        Write an expression for how many you have left.
+                    </>
+                }
+                placeholder="e.g. n + 1"
+                isCorrect={(answer) => answer === "n-6"}
+                correctFeedback="Yes — giving cards away takes them off the unknown number, so it is n minus 6."
+                hints={[
+                    "Step one is done for you: the unknown is n. What does 'give away' do to it?",
+                    "Giving away means subtract, so you need the letter, a minus sign and the number.",
+                    "Build it in the same order as the phrases above: letter, sign, number.",
+                ]}
+            />
+        </Block>
+    </StackLayout>,
+
+    <StackLayout key="layout-building-expression-practice-two-step" maxWidth="xl">
+        <Block id="building-expression-practice-two-step" padding="sm">
+            <PracticeQuestion
+                prompt={
+                    <>
+                        A cinema ticket costs <InlineFormula latex="t" /> pounds. Write an
+                        expression for four tickets plus a drink that costs 3 pounds.
+                    </>
+                }
+                placeholder="e.g. 2t + 1"
+                isCorrect={(answer) => answer === "4t+3" || answer === "3+4t"}
+                correctFeedback="Correct — 4t is the cost of the tickets and the 3 is added on, whatever a ticket costs."
+                hints={[
+                    "There are two parts here: the tickets, then the drink.",
+                    "Four tickets at t pounds each is written the same way three packs was written 3n.",
+                    "Write the ticket part first, then add the 3 for the drink.",
                 ]}
             />
         </Block>
