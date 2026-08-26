@@ -73,6 +73,16 @@ initializeVariableColors(variableDefinitions);
  * check your .env file and set VITE_SHOW_EXAMPLES=false.
  */
 
+import { lettersForNumbersBlocks } from "./sections/LettersForNumbers";
+import { letterAsUnknownBlocks } from "./sections/LetterAsUnknown";
+import { threePacksNotBananasBlocks } from "./sections/ThreePacksNotBananas";
+import { buildingAnExpressionBlocks } from "./sections/BuildingAnExpression";
+import { wrappingUpBlocks } from "./sections/WrappingUp";
+
 export const blocks: ReactElement[] = [
-    // Start adding your blocks here!
+    ...lettersForNumbersBlocks,
+    ...letterAsUnknownBlocks,
+    ...threePacksNotBananasBlocks,
+    ...buildingAnExpressionBlocks,
+    ...wrappingUpBlocks,
 ];
