@@ -77,6 +77,17 @@ export const variableDefinitions: Record<string, VariableDefinition> = {
     // LESSON VARIABLES
     // ========================================
 
+    cardsInEachPack: {
+        defaultValue: 5,
+        type: 'number',
+        label: 'Cards in each pack (n)',
+        description: 'How many cards are inside each of the three identical packs',
+        min: 1,
+        max: 10,
+        step: 1,
+        color: '#0f766e',
+    },
+
     cardsInPack: {
         defaultValue: 7,
         type: 'number',

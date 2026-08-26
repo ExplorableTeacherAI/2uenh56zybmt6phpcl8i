@@ -2,7 +2,8 @@ import { type ReactElement } from "react";
 import { Block } from "@/components/templates";
 import { StackLayout } from "@/components/layouts";
 import { EditableH2, EditableParagraph, InlineFormula } from "@/components/atoms";
-import { VisualOptionCards } from "@/components/organisms";
+import { ThreePacksVisual } from "./visuals/ThreePacksVisual";
+import { PracticeQuestion } from "./shared/PracticeQuestion";
 
 export const threePacksNotBananasBlocks: ReactElement[] = [
     <StackLayout key="layout-three-packs-heading" maxWidth="xl">
@@ -27,54 +28,66 @@ export const threePacksNotBananasBlocks: ReactElement[] = [
     <StackLayout key="layout-three-packs-question" maxWidth="xl">
         <Block id="three-packs-question" padding="sm">
             <EditableParagraph id="para-three-packs-question" blockId="three-packs-question">
-                If one pack holds 7 cards, then <InlineFormula latex="3n" /> is not 3 packs sitting
-                on the table — it is 21 cards. So does the letter ever stand for the object itself?
-                Let's check.
+                Below are three identical packs. Change how many cards go in each one and keep your
+                eye on the total. Does <InlineFormula latex="3n" /> ever stay at 3?
             </EditableParagraph>
         </Block>
     </StackLayout>,
 
     <StackLayout key="layout-three-packs-visual" maxWidth="xl">
-        <Block id="three-packs-visual" padding="sm">
-            <VisualOptionCards
-                blockId="three-packs-visual"
-                intro="Pick how your students will see that 3n counts cards, not packs."
-                cards={[
-                    {
-                        id: "stack-three-packs",
-                        title: "Three identical packs whose total card count is shown as 3 times n",
-                        looks: "Three packs side by side, each holding the same number of cards, with a running total underneath.",
-                        manipulate: "Students change how many cards go in one pack and watch the total jump in threes",
-                        reveals: "3n counts cards, not packs — the answer is three times the hidden number",
-                        targetsMisconception: "Students read the letter as an object, so 3n means three packs or three bananas",
-                        recommended: true,
-                    },
-                    {
-                        id: "sorting-challenge",
-                        title: "A sort-it-out challenge between phrases that match 3n and phrases that do not",
-                        looks: "Short phrases such as three packs, three times the cards, and n plus 3, waiting to be sorted into two boxes.",
-                        manipulate: "Students drop each phrase into the matching box and get told straight away if it fits",
-                        reveals: "Only three times the hidden number is 3n; the object-counting readings do not fit",
-                        targetsMisconception: "Students read the letter as an object, so 3n means three packs or three bananas",
-                    },
-                    {
-                        id: "counter-strip",
-                        title: "A strip of counters that grows three times as fast as the pack does",
-                        looks: "A single pack next to a long strip of counters representing 3n.",
-                        manipulate: "Students grow the pack one card at a time and watch the strip grow by three",
-                        reveals: "Every extra card in the pack adds three to 3n, because the letter is being multiplied",
-                    },
-                ]}
-            />
+        <Block id="three-packs-visual" padding="sm" hasVisualization>
+            <ThreePacksVisual />
         </Block>
     </StackLayout>,
 
     <StackLayout key="layout-three-packs-takeaway" maxWidth="xl">
         <Block id="three-packs-takeaway" padding="sm">
             <EditableParagraph id="para-three-packs-takeaway" blockId="three-packs-takeaway">
-                Read <InlineFormula latex="3n" /> as "3 times a number" every time, and the letter
-                will never trick you.
+                The number of packs never changed, but the total did every single time. Read{" "}
+                <InlineFormula latex="3n" /> as "3 times a number", and the letter will never trick
+                you.
             </EditableParagraph>
+        </Block>
+    </StackLayout>,
+
+    <StackLayout key="layout-three-packs-practice-total" maxWidth="xl">
+        <Block id="three-packs-practice-total" padding="sm">
+            <PracticeQuestion
+                prompt={
+                    <>
+                        Each pack holds 8 cards. What does <InlineFormula latex="3n" /> come to?
+                    </>
+                }
+                placeholder="A number"
+                isCorrect={(answer) => answer === "24"}
+                correctFeedback="Right — 3n means 3 times the 8 cards inside a pack, so it counts 24 cards."
+                hints={[
+                    "If your answer was 3, you counted packs. The letter stands for cards, not for a pack.",
+                    "3n is a multiplication: three lots of the number hidden in one pack.",
+                    "Set the slider above to 8 and read the total line underneath the packs.",
+                ]}
+            />
+        </Block>
+    </StackLayout>,
+
+    <StackLayout key="layout-three-packs-practice-write" maxWidth="xl">
+        <Block id="three-packs-practice-write" padding="sm">
+            <PracticeQuestion
+                prompt={
+                    <>
+                        A box of chalk holds <InlineFormula latex="c" /> sticks. Write an expression
+                        for the number of sticks in 5 boxes.
+                    </>
+                }
+                placeholder="e.g. 2c"
+                isCorrect={(answer) => answer === "5c" || answer === "c5"}
+                correctFeedback="Yes — 5c means 5 times the number of sticks in one box, whatever that number is."
+                hints={[
+                    "You are not counting boxes; you are counting sticks in 5 boxes.",
+                    "Write the number of boxes next to the letter, with no sign between them — that means multiply.",
+                    "Three packs was written 3n. Five boxes of c sticks follows exactly the same pattern.",
+                ]}
+            />
         </Block>
     </StackLayout>,
 ];
