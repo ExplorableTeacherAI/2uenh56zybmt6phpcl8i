@@ -74,8 +74,20 @@ export interface VariableDefinition {
  */
 export const variableDefinitions: Record<string, VariableDefinition> = {
     // ========================================
-    // ADD YOUR VARIABLES HERE
+    // LESSON VARIABLES
     // ========================================
+
+    cardsInPack: {
+        defaultValue: 7,
+        type: 'number',
+        label: 'Cards in one pack (n)',
+        description: 'How many football cards are hidden inside one sealed pack',
+        min: 1,
+        max: 15,
+        step: 1,
+        color: '#6366f1',
+    },
+
 
     // Uncomment and modify these examples for your lesson:
 
